@@ -1,0 +1,138 @@
+/* --- LATO FONT --- */
+
+/* latin */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Lato Regular'), local('Lato-Regular'),
+       url(https://fonts.gstatic.com/s/lato/v15/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format('woff2');
+}
+
+/* latin bold */
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Lato Bold'), local('Lato-Bold'),
+       url(https://fonts.gstatic.com/s/lato/v15/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format('woff2');
+}
+
+
+/* --- THEME --- */
+
+:root {
+    --bg: #ffffff;
+    --text: #111111;
+    --panel: #ededed;
+    --border: #dddddd;
+    --button: #ededed;
+}
+
+body.dark {
+    --bg: #1b1b1b;
+    --text: #f0f0f0;
+    --panel: #2f2f2f;
+    --border: #333333;
+    --button: #2a2a2a;
+}
+
+/* --- PAGE --- */
+
+html {
+    overscroll-behavior: none;
+}
+
+.header {
+    display: flex;
+    align-items: center; /* vertical */
+    justify-content: center; /* horizontal */
+    gap: 12px;
+}
+
+.logo {
+    height: 300px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 900px;
+    max-width: 95%;
+    padding: 40px 0 60px 0;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+button {
+    font-family: 'Lato', Verdana, Helvetica, sans-serif;
+    font-size: 14px;
+    background: var(--button);
+    color: var(--text);   /* add this */
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.button-row {
+    display: flex;
+    justify-content: space-between; /* pushes buttons to opposite ends */
+    width: 100%; /* make the div full width */
+    /* max-width: 600px; optional, to limit width */
+}
+
+textarea {
+    width: 100%;
+    height: 350px;
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+    overscroll-behavior: none;
+    overflow: auto;
+    scrollbar-width: none;
+    user-select: none;
+    outline: none;
+}
+
+textarea::-webkit-scrollbar {
+    display: none;
+}
+
+.section {
+    margin-bottom: 20px;
+}
+
+.section h3 {
+    margin-bottom: 15px;
+    font-weight: normal;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>MiniJava Compiler</title>
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    <img src="minijava_brewer.jpg" class="logo">
+</div>
+
+<div class="button-row">
+    <button onclick="loadExample()">Load Example</button>
+</div>
+
+<div class="section">
+    <h3>MiniJava Code Input</h3>
+    <textarea id="editor" spellcheck="false"></textarea>
+</div>
+
+<div class="button-row">
+    <button onclick="runCompiler()">Compile</button>
+</div>
+
+<div class="section">
+    <h3>Sparrow Code Translation</h3>
+    <textarea id="output" spellcheck="false" readonly></textarea>
+</div>
+
+</div>
+
+<script src="Compiler.js"></script>
+
+<script>
+async function runCompiler() {
+    const input = document.getElementById("editor").value;
+    main([input]);
+}
+
+function loadExample() {
+    const example = 
+`class Factorial{
+    public static void main(String[] a){
+        System.out.println(new Fac().ComputeFac(10));
+    }
+}
+
+class Fac {
+    public int ComputeFac(int num){
+        int num_aux ;
+        if (num < 1)
+            num_aux = 1 ;
+        else
+            num_aux = num * (this.ComputeFac(num-1)) ;
+        return num_aux ;
+    }
+}`;
+    document.getElementById("editor").value = example;
+}
+
+</script>
+
+</body>
+</html>
